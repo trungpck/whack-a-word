@@ -1,0 +1,69 @@
+.home-page {
+    display: flex;
+    width: 100%;
+    min-height: 100svh;
+    flex-direction: column;
+    padding: clamp(1rem, 3vw, 2rem);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url(../../../../assets//img//whack-a-word-bg.svg);
+    overflow: hidden;
+}
+.home-play-area {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+.user-and-settings {
+  font-family: "Baloo 2", cursive;
+  font-weight: 600;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-button {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.play-button-text {
+  font-family: "Baloo 2", cursive;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  color: black;
+}
+.play-button-icon {
+  font-size: 3.5rem;
+  margin-right: 0.8rem;
+  color: black;
+}
+
+.play-button {
+  border: 3px solid rgb(217, 160, 16);
+  border-radius: 2rem;
+  max-width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  background-color: rgb(255, 200, 61);
+  box-shadow: 0 6px rgb(217, 160, 16);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.play-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px rgb(217, 160, 16);
+}
+
+.play-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px rgb(217, 160, 16);
+}

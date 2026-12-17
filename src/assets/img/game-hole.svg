@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="none">
+  <defs>
+    <radialGradient id="inside" cx="0" cy="0" r="1" gradientTransform="matrix(0 45 -88 0 100 48)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#160F0C"/>
+      <stop offset=".68" stop-color="#392218"/>
+      <stop offset="1" stop-color="#754329"/>
+    </radialGradient>
+    <linearGradient id="soil" x1="100" x2="100" y1="23" y2="79" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8874B"/>
+      <stop offset=".52" stop-color="#8E5933"/>
+      <stop offset="1" stop-color="#603A27"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="100" x2="100" y1="15" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B5E582"/>
+      <stop offset="1" stop-color="#5FAD4F"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="78" fill="#315F32" opacity=".35" rx="91" ry="15"/>
+  <path fill="url(#grass)" d="M8 48c0-20 41-36 92-36s92 16 92 36v10H8V48Z"/>
+  <ellipse cx="100" cy="49" fill="#775037" rx="92" ry="35"/>
+  <ellipse cx="100" cy="46" fill="url(#soil)" rx="84" ry="29"/>
+  <ellipse cx="100" cy="46" fill="url(#inside)" rx="68" ry="21"/>
+  <path stroke="#E8B477" stroke-linecap="round" stroke-opacity=".72" stroke-width="3" d="M34 42c8-11 34-18 66-18 24 0 46 4 58 11"/>
+  <path stroke="#477E3D" stroke-linecap="round" stroke-width="4" d="M25 31c7-8 17-13 28-16m94 2c11 3 21 9 28 16"/>
+  <path stroke="#D8F09C" stroke-linecap="round" stroke-width="3" d="m49 18-3-7m10 5 1-8m93 12 4-7m-13 4 1-8"/>
+</svg>

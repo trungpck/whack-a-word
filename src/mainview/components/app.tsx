@@ -1,28 +1,72 @@
-import { electrobun } from "@/lib/electrobun";
-import { useEffect, useState } from "react";
-import { Button } from "./ui/button";
+import {
+  RouterProvider,
+  createHashRouter,
+} from "react-router";
+import { ToastContainer } from "react-toastify";
+import { Toaster } from "sonner";
+
+import BackgroundMusic from "./BackgroundMusic";
+import HomePageLayout from "./layouts/HomePageLayout/HomePageLayout";
+import TeacherPageLayout from "./layouts/TeacherPageLayout/TeacherPageLayout";
+import VocabularyPage from "./pages/Vocabulary/VocabularyPage";
+
+import GamePage from "./pages/Game/GamePage";
+import QuestionSetPage from "./pages/QuestionSet/QuestionSet";
+import SettingsPage from "./pages/Settings/SettingsWrapper";
+import StudentsPage from "./pages/Students/Students";
+import ConnectedTopicPage from "./pages/Topic/ConectedTopic";
+
 
 export function App() {
-	const [greeting, setGreeting] = useState<string>("Loading...");
-
-	useEffect(() => {
-		electrobun.rpc?.request.getGreeting({}).then((response) => {
-			setGreeting(response);
-		});
-	}, []);
-
-	return (
-		<div className="min-h-screen flex flex-col items-center justify-center gap-6 p-8">
-			<h1 className="text-4xl font-bold">{greeting}</h1>
-			<p className="text-muted-foreground">
-				Electrobun + React + Vite + Tailwind CSS 4 + shadcn/ui.
-			</p>
-			<div className="flex gap-4">
-				<Button>Primary Button</Button>
-				<Button variant="secondary">Secondary</Button>
-				<Button variant="outline">Outline</Button>
-				<Button variant="ghost">Ghost</Button>
-			</div>
-		</div>
-	);
+  return (
+    <>
+      <BackgroundMusic />
+      <RouterProvider router={router} />
+      <Toaster richColors position="top-right" />
+      <ToastContainer
+        position="top-center"
+        theme="light"
+        aria-label="Thông báo xác nhận"
+      />
+      <ToastContainer
+        containerId="question-set-delete"
+        position="top-center"
+        theme="light"
+        className="question-set-delete-toast-container"
+        toastClassName="question-set-delete-toast"
+        aria-label="Xác nhận xóa bộ câu hỏi"
+      />
+    </>
+  );
 }
+
+
+
+const router = createHashRouter([
+  {
+    path: "play",
+    Component: GamePage,
+  },
+  {
+    path: "/",
+    Component: HomePageLayout,
+  },
+  {
+    path: "teacher-page",
+    Component: TeacherPageLayout,
+    children: [
+      {
+        index: true,
+        element: <ConnectedTopicPage />,
+      },
+      {
+        path: "topic",
+        element: <ConnectedTopicPage />,
+      },
+      { path: "vocabulary", Component: VocabularyPage},
+      { path: "question-sets", Component: QuestionSetPage},
+      // { path: "students", Component: StudentsPage},
+      { path: "settings", Component: SettingsPage}
+    ]
+  }
+]);

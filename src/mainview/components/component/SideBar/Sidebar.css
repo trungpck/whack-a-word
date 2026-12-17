@@ -1,0 +1,34 @@
+:root {
+  --bg: #f6f6f4;
+  --panel: #ffffff;
+  --line: #e4e4de;
+  --line-strong: #d9d9d2;
+  --ink: #1f2430;
+  --muted:#1F1F1F;
+  --green: #2e9e44;
+  --green-dark: #23782f;
+  --green-deep: #1f7a2e;
+  --green-soft: #dcf0d4;
+  --badge-green-bg: #d9f0d3;
+  --badge-green-fg: #20692b;
+  --badge-blue-bg: #d9eafb;
+  --badge-blue-fg: #1b4f8c;
+  --badge-orange-bg: #fde8c0;
+  --badge-orange-fg: #85540a;
+  --btn-edge: #d6d6cf;
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/** { box-sizing: border-box; margin: 0; padding: 0.24rem; }*/
+
+.sidebar-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: var(--green-deep);
+}
+.sidebar-subtitle {
+    font-size: 1rem; font-weight: 200; color: var(--badge-orange-fg); margin-top: 0.12rem;
+}

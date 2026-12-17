@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="44" x2="118" y1="31" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C58B5B"/>
+      <stop offset="1" stop-color="#81502F"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="35" x2="56" y1="23" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6B4A7"/>
+      <stop offset="1" stop-color="#D97876"/>
+    </linearGradient>
+    <radialGradient id="muzzle" cx="0" cy="0" r="1" gradientTransform="matrix(0 29 -41 0 80 82)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E8"/>
+      <stop offset="1" stop-color="#E9D1AE"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="46" cy="38" fill="#81502F" rx="26" ry="29" transform="rotate(-18 46 38)"/>
+  <ellipse cx="46" cy="38" fill="url(#ear)" rx="16" ry="19" transform="rotate(-18 46 38)"/>
+  <ellipse cx="114" cy="38" fill="#81502F" rx="26" ry="29" transform="rotate(18 114 38)"/>
+  <ellipse cx="114" cy="38" fill="url(#ear)" rx="16" ry="19" transform="rotate(18 114 38)"/>
+  <path fill="url(#fur)" d="M25 79c0-31 24-55 55-55s55 24 55 55v20c0 20-16 36-36 36H61c-20 0-36-16-36-36V79Z"/>
+  <ellipse cx="80" cy="88" fill="url(#muzzle)" rx="39" ry="29"/>
+  <ellipse cx="46" cy="85" fill="#E99591" opacity=".58" rx="10" ry="6"/>
+  <ellipse cx="114" cy="85" fill="#E99591" opacity=".58" rx="10" ry="6"/>
+  <ellipse cx="61" cy="67" fill="#fff" rx="9" ry="12"/>
+  <ellipse cx="99" cy="67" fill="#fff" rx="9" ry="12"/>
+  <ellipse cx="63" cy="70" fill="#34251D" rx="5" ry="7"/>
+  <ellipse cx="97" cy="70" fill="#34251D" rx="5" ry="7"/>
+  <circle cx="65" cy="67" r="2" fill="#fff"/>
+  <circle cx="99" cy="67" r="2" fill="#fff"/>
+  <ellipse cx="80" cy="83" fill="#D87979" rx="7" ry="5"/>
+  <path stroke="#8E5744" stroke-linecap="round" stroke-width="2.5" d="M80 88v5m0 0c-4 5-9 5-13 2m13-2c4 5 9 5 13 2"/>
+  <path stroke="#F8E8D0" stroke-linecap="round" stroke-width="2" d="M44 94 18 89m28 11-27 4m97-10 26-5m-28 16 27 4"/>
+</svg>

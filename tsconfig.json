@@ -1,6 +1,6 @@
 {
 	"compilerOptions": {
-		"types": ["bun"],
+		"types": ["bun", "react", "react-dom", "vite/client"],
 		"target": "ES2022",
 		"lib": ["DOM", "DOM.Iterable", "ESNext"],
 		"module": "ESNext",
@@ -17,8 +17,7 @@
 		"paths": {
 			"@/*": ["./src/mainview/*"],
 			"shared/*": ["./shared/*"]
-		},
-		"baseUrl": "."
+		}
 	},
 	"include": ["src/**/*", "shared/**/*"],
 	"exclude": ["node_modules", "dist"]
