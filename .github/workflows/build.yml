@@ -1,0 +1,60 @@
+name: Build desktop app
+
+# Chạy khi: đẩy tag dạng v1.0.0, hoặc bấm tay trên tab Actions
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest      # máy Apple Silicon (ARM64) -> ra bản macOS
+            name: macos-arm64
+          - os: windows-latest    # -> ra bản Windows
+            name: windows-x64
+    runs-on: ${{ matrix.os }}
+    name: Build ${{ matrix.name }}
+
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Cài Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Cài thư viện của dự án
+        run: bun install
+
+      # Hutch là công cụ build của Electrobun
+      - name: Cài Hutch (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          curl -fsSL https://hutch.blackboard.sh/hutch/install.sh | sh
+
+      - name: Cài Hutch (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & ([scriptblock]::Create((irm https://hutch.blackboard.sh/hutch/install.ps1)))
+
+      - name: Kiểm tra Hutch
+        run: hutch --version
+
+      - name: Build bản stable
+        run: hutch electrobun build --env=stable
+
+      - name: Tải file build lên GitHub
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.name }}
+          path: artifacts/**
+          if-no-files-found: error
