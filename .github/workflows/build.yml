@@ -46,6 +46,16 @@ jobs:
         run: |
           & ([scriptblock]::Create((irm https://hutch.blackboard.sh/hutch/install.ps1)))
 
+      # Hutch cài launcher vào ~/.hutch/bin nhưng không tự thêm vào PATH của các bước sau
+      - name: Thêm Hutch vào PATH (macOS)
+        if: runner.os == 'macOS'
+        run: echo "$HOME/.hutch/bin" >> "$GITHUB_PATH"
+
+      - name: Thêm Hutch vào PATH (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\.hutch\bin"
+
       - name: Kiểm tra Hutch
         run: hutch --version
 
