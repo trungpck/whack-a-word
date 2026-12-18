@@ -56,6 +56,14 @@ jobs:
         shell: pwsh
         run: Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\.hutch\bin"
 
+      - name: Chẩn đoán Hutch
+        if: runner.os == 'macOS'
+        run: |
+          echo "HOME=$HOME"
+          ls -la "$HOME/.hutch" || echo "Không có thư mục ~/.hutch"
+          ls -la "$HOME/.hutch/bin" || echo "Không có ~/.hutch/bin"
+          find "$HOME" -maxdepth 4 -name "hutch*" 2>/dev/null | head -20
+
       - name: Kiểm tra Hutch
         run: hutch --version
 
