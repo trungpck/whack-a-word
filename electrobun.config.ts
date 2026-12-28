@@ -24,8 +24,8 @@ export default {
     },
     watchIgnore: ["dist/**"],
     mac: {
-      codesign: true,
-      notarize: true,
+      codesign: false,
+      notarize: false,
       bundleCEF: false,
       entitlements: {},
     },
