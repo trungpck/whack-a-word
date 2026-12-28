@@ -7,6 +7,8 @@ export default {
     version: "0.1.0",
   },
   build: {
+    buildFolder: "build",
+    artifactFolder: "artifacts",
     useAsar: true,
     bun: {
       entrypoint: "src/bun/index.ts",
@@ -15,7 +17,7 @@ export default {
     views: {},
     copy: {
       "dist/index.html": "views/mainview/index.html",
-      "dist/assets/": "views/mainview/assets/",
+      "dist/assets": "views/mainview/assets",
       "src/mainview/index.html": "views/mainview/index.html",
       //   "src/mainview/fonts.css": "views/mainview/fonts.css",
       "src/mainview/fonts": "views/mainview/fonts",
