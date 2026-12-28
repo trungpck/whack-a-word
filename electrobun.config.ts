@@ -2,8 +2,8 @@ import type { ElectrobunConfig } from "electrobun/bun";
 
 export default {
   app: {
-    name: "myapp",
-    identifier: "dev.myapp.app",
+    name: "Whack A Word",
+    identifier: "dev.trungpck.whack-a-word",
     version: "0.1.0",
   },
   build: {
