@@ -1,78 +1,74 @@
-name: Build desktop app
+name: Build macOS
 
-# Chạy khi: đẩy tag dạng v1.0.0, hoặc bấm tay trên tab Actions
 on:
   push:
-    tags:
-      - "v*"
+    tags: ["v*"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest      # máy Apple Silicon (ARM64) -> ra bản macOS
-            name: macos-arm64
-          - os: windows-latest    # -> ra bản Windows
-            name: windows-x64
-    runs-on: ${{ matrix.os }}
-    name: Build ${{ matrix.name }}
+          - arch: arm64 # Apple Silicon
+            runner: macos-15
+          - arch: x64 # Intel
+            runner: macos-15-intel
 
     steps:
-      - name: Lấy mã nguồn
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - uses: actions/checkout@v4
 
-      - name: Cài Bun
-        uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Cài thư viện của dự án
-        run: bun install
+      - name: Cài dependencies
+        run: bun install --frozen-lockfile
 
-      # Hutch là công cụ build của Electrobun
-      - name: Cài Hutch (macOS)
-        if: runner.os == 'macOS'
+      - name: Kiểm tra phiên bản Electrobun
         run: |
-          curl -fsSL https://hutch.blackboard.sh/hutch/install.sh | sh
+          V=$(bun -p "require('./node_modules/electrobun/package.json').version")
+          echo "Electrobun $V"
+          test "$V" = "2.0.8"
 
-      - name: Cài Hutch (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
+      - name: Kiểm tra icon.iconset
         run: |
-          & ([scriptblock]::Create((irm https://hutch.blackboard.sh/hutch/install.ps1)))
+          test -d icon.iconset || { echo "::error::Thiếu thư mục icon.iconset ở gốc dự án"; exit 1; }
 
-      # Hutch cài launcher vào ~/.hutch/bin nhưng không tự thêm vào PATH của các bước sau
-      - name: Thêm Hutch vào PATH (macOS)
-        if: runner.os == 'macOS'
-        run: echo "$HOME/.hutch/bin" >> "$GITHUB_PATH"
+      # Nếu UI cần build trước (Vite, Tailwind...), đặt script tên "build:ui"
+      - name: Build UI (nếu có)
+        run: bun run --if-present build:ui
 
-      - name: Thêm Hutch vào PATH (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: Add-Content -Path $env:GITHUB_PATH -Value "$env:USERPROFILE\.hutch\bin"
+      - name: Build ứng dụng
+        run: bunx electrobun build --env=stable
 
-      - name: Chẩn đoán Hutch
-        if: runner.os == 'macOS'
-        run: |
-          echo "HOME=$HOME"
-          ls -la "$HOME/.hutch" || echo "Không có thư mục ~/.hutch"
-          ls -la "$HOME/.hutch/bin" || echo "Không có ~/.hutch/bin"
-          find "$HOME" -maxdepth 4 -name "hutch*" 2>/dev/null | head -20
-
-      - name: Kiểm tra Hutch
-        run: hutch --version
-
-      - name: Build bản stable
-        run: hutch electrobun build --env=stable
-
-      - name: Tải file build lên GitHub
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: app-${{ matrix.name }}
-          path: artifacts/**
+          name: macos-${{ matrix.arch }}
+          path: artifacts/
           if-no-files-found: error
+
+  release:
+    name: Tạo GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Đăng file lên Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes
