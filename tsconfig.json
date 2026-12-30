@@ -16,9 +16,12 @@
 		"allowImportingTsExtensions": true,
 		"paths": {
 			"@/*": ["./src/mainview/*"],
-			"shared/*": ["./shared/*"]
+			"shared/*": ["./shared/*"],
+			"electrobun": ["./.hutch/devkit/api/sdks/main/index.ts"],
+			"electrobun/bun": ["./.hutch/devkit/api/sdks/main/index.ts"],
+			"electrobun/view": ["./.hutch/devkit/api/browser/index.ts"]
 		}
 	},
-	"include": ["src/**/*", "shared/**/*"],
+	"include": ["src/**/*", "shared/**/*", "electrobun.config.ts"],
 	"exclude": ["node_modules", "dist"]
 }
