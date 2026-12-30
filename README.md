@@ -1,3 +1,4 @@
+[![Build macOS](https://github.com/trungpck/whack-a-word/actions/workflows/build.yml/badge.svg)](https://github.com/trungpck/whack-a-word/actions/workflows/build.yml)
 # Electrobun Starter
 
 An opinionated starter template for building desktop applications with [Electrobun](https://electrobun.dev/).
