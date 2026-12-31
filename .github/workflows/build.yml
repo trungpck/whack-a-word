@@ -1,0 +1,78 @@
+name: Build macOS
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64 # Apple Silicon
+            runner: macos-15
+          - arch: x64 # Intel
+            runner: macos-15-intel
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Cài dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Kiểm tra phiên bản Electrobun
+        run: |
+          V=$(bun -p "require('./node_modules/electrobun/package.json').version")
+          echo "Electrobun $V"
+          test "$V" = "2.0.8"
+
+      - name: Kiểm tra icon.iconset
+        run: |
+          test -d icon.iconset || { echo "::error::Thiếu thư mục icon.iconset ở gốc dự án"; exit 1; }
+
+      - name: Build UI
+        run: |
+          bun run build:ui
+          test -s dist/index.html || { echo "::error::Vite không tạo dist/index.html"; exit 1; }
+          test -d dist/assets || { echo "::error::Vite không tạo dist/assets"; exit 1; }
+          grep -q './assets/' dist/index.html || { echo "::error::dist/index.html không tham chiếu asset tương đối"; exit 1; }
+          test -n "$(find dist/assets -type f -print -quit)" || { echo "::error::dist/assets trống"; exit 1; }
+
+      - name: Build ứng dụng
+        run: bunx electrobun build --env=stable
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: artifacts/
+          if-no-files-found: error
+
+  release:
+    name: Tạo GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Đăng file lên Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes
