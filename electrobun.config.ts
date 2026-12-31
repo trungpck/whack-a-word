@@ -25,7 +25,8 @@ export default {
     mac: {
       codesign: false,
       notarize: false,
-      bundleCEF: false,
+      bundleCEF: true,
+      defaultRenderer: "cef",
       entitlements: {},
     },
     linux: {

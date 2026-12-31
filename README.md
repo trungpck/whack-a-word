@@ -148,7 +148,13 @@ This generates the app bundle plus patch files for delta updates. Upload the bui
 
 ### macOS code signing and notarization
 
-In `electrobun.config.ts`, set:
+The GitHub Actions macOS build currently uses the bundled CEF renderer for
+consistent UI rendering across macOS versions. It is intentionally unsigned and
+not notarized; no Apple Developer credentials are needed. macOS may show a
+Gatekeeper warning when opening a downloaded build. Use Finder's **Open** action
+from the app's context menu to approve the app manually.
+
+To enable code signing and notarization, set in `electrobun.config.ts`:
 
 ```ts
 mac: {
